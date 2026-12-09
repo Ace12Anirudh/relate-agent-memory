@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "relate-agent-memory": {
+      "command": "relate",
+      "args": [
+        "serve",
+        "--mcp",
+        "stdio",
+        "--database",
+        "./agent_memory.rl"
+      ]
+    }
+  }
+}
