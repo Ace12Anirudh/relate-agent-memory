@@ -1,6 +1,7 @@
 # Relate Agent Memory (Neo4j Embedded Graph + MCP)
 
 A lightweight, zero-server **AI Agent Graph Memory** built with [Relate by Neo4j](https://relatedb.ai/). Stores multi-hop entity relationships locally in a single `.rl` file, exposes them over **Bolt**, **HTTP**, and **Model Context Protocol (MCP)**, and syncs subgraphs to **Neo4j AuraDB**.
+![Relate Agent Memory](screenshots/relate-poster.png)
 
 ## Features
 
@@ -61,6 +62,9 @@ relate serve --database ./agent_memory.rl --bolt 7687 --http 7474 --mcp 8000 --a
 ```cypher
 MATCH (n)-[r]->(m) RETURN n, r, m
 ```
+```cypher
+MATCH path = (a:Entity {name: 'Alice'})-[r*1..3]->(b:Entity) RETURN a.name, [rel IN relationships(path) | type(rel)] AS path, b.name, b.type
+```
 
 - **HTTP Query API v2:**
 
@@ -108,7 +112,7 @@ NEO4J_DATABASE=neo4j
 relate push --to neo4j.env --database ./agent_memory.rl
 ```
 
-## Screenshots
+## Screenshots and Demo
 
 Screenshots of the Neo4j AuraDB instance after pushing local memory:
 
@@ -117,3 +121,7 @@ Screenshots of the Neo4j AuraDB instance after pushing local memory:
 
 2. **Aura database after running a query** — shows the synced graph returned by a Cypher query (e.g. `MATCH (n)-[r]->(m) RETURN n, r, m`).
    ![Aura query result](screenshots/aura-query.png)
+
+3. **Demo Video** - shows demo which is upload to vimeo
+
+[![Watch the Demo Video](https://vimeo.com/1254208214?fl=tl&fe=ec)](https://vimeo.com/1254208214?fl=tl&fe=ec)
