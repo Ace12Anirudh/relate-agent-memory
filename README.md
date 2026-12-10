@@ -10,6 +10,10 @@ A lightweight, zero-server **AI Agent Graph Memory** built with [Relate by Neo4j
 - **Multi-Protocol Serving:** Exposes local graph memory simultaneously over **Bolt + WebSockets** (`7687`), **HTTP Query API v2** (`7474`), and **MCP** (`stdio` or HTTP `8000`).
 - **Cloud Sync to Neo4j Aura:** Push local agent memory to a free or production Neo4j AuraDB instance in one command.
 
+## How it uses Relate
+
+This project runs Relate in **single-file mode** (`./agent_memory.rl`), keeping the entire agent knowledge graph self-contained, version-controllable, and portable with zero database server setup. Using `relate-db` in Python and the `relate` CLI, the same `.rl` file handles embedded Cypher upserts and multi-hop traversals, serves live Bolt/HTTP/MCP endpoints via `relate serve`, and syncs local agent memory to Neo4j AuraDB via `relate push`.
+
 ## Project Structure
 
 ```text
